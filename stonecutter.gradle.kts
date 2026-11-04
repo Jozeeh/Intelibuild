@@ -8,4 +8,4 @@ plugins {
 
 // Version used by default when running Gradle tasks without a `-Pstonecutter.version`.
 // Change this to build/test the other target.
-stonecutter active "26.2"
+stonecutter active "26.3"

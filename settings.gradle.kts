@@ -24,8 +24,8 @@ stonecutter {
     create(rootProject) {
         // 26.1's patch releases (26.1.1, 26.1.2) share the same API and are covered
         // by the `~26.1` compatibility range declared in stonecutter.properties.toml.
-        versions("26.1", "26.2")
-        vcsVersion = "26.2"
+        versions("26.1", "26.2", "26.3")
+        vcsVersion = "26.3"
     }
 }
 

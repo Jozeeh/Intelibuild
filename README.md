@@ -2,7 +2,7 @@
 
 > A utility mod for builders and developers.
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.1%20%7C%2026.2-blue?style=flat-square)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.1%20%7C%2026.2%20%7C%2026.3-blue?style=flat-square)
 ![Java](https://img.shields.io/badge/Java-25-orange?style=flat-square)
 ![Fabric API](https://img.shields.io/badge/Fabric%20API-0.161.0%2B-orange?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
@@ -13,6 +13,7 @@
 
 | Minecraft | Intelibuild jar | Fabric API |
 |---|---|---|
+| 26.3 | `intelibuild-1.2+26.3.jar` | `0.165.2+26.3` |
 | 26.2 | `intelibuild-1.2+26.2.jar` | `0.161.0+26.2` |
 | 26.1 (includes 26.1.1 and 26.1.2) | `intelibuild-1.2+26.1.jar` | `0.145.1+26.1` |
 
@@ -54,7 +55,7 @@ Click any item in the panel to insert its full namespaced ID into the chat input
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/) (0.19.5 or newer) for Minecraft 26.1 or 26.2.
+1. Install [Fabric Loader](https://fabricmc.net/) (0.19.5 or newer) for Minecraft 26.1, 26.2 or 26.3.
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api) matching your Minecraft version.
 3. Download the matching Intelibuild release from [Releases](https://github.com/Jozeeh/Intelibuild/releases).
 4. Place both `.jar` files in your Minecraft instance's `mods/` folder.
@@ -65,7 +66,7 @@ Click any item in the panel to insert its full namespaced ID into the chat input
 
 The project uses [Stonecutter](https://stonecutter.kikugie.dev) so a single source tree builds
 every supported Minecraft version. Each version is a Gradle subproject named after it
-(`26.1`, `26.2`).
+(`26.1`, `26.2`, `26.3`).
 
 ### Prerequisites
 
@@ -80,7 +81,7 @@ every supported Minecraft version. Each version is a Gradle subproject named aft
 git clone https://github.com/Jozeeh/Intelibuild.git
 cd Intelibuild
 ./gradlew build            # every supported version
-./gradlew :26.2:build      # a single version
+./gradlew :26.3:build      # a single version
 ./gradlew buildAndCollect  # every version, jars collected in build/libs/1.2/
 ```
 
@@ -101,9 +102,9 @@ Per-version properties (Minecraft compatibility range, Fabric API version, …) 
 
 | Dependency | Required Version | Purpose |
 |---|---|---|
-| Minecraft | 26.1 or 26.2 | Game base |
+| Minecraft | 26.1, 26.2 or 26.3 | Game base |
 | Fabric Loader | >= 0.19.5 | Mod loader |
-| Fabric API | 0.145.1+ (26.1) / 0.161.0+ (26.2) | Required APIs |
+| Fabric API | 0.145.1+ (26.1) / 0.161.0+ (26.2) / 0.165.2+ (26.3) | Required APIs |
 | Java | 25 | Runtime environment |
 
 ---
