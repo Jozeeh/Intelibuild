@@ -28,13 +28,21 @@ public abstract class ChatScreenMixin {
         idPanel = new IdPanelWidget(id -> this.insertText(id, false));
     }
 
-    // Since 26.1 the GUI is built in two phases; `extractRenderState` replaces `render`.
+    //? if 26.4 {
     @Inject(method = "extractRenderState", at = @At("RETURN"))
-    private void intelibuild$onExtractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void intelibuild$onExtractRenderState(GuiGraphicsExtractor context, CallbackInfo ci) {
         if (idPanel != null && IdPanelWidget.isPanelVisible()) {
-            idPanel.render(context, mouseX, mouseY, delta);
+            idPanel.render(context);
         }
     }
+    //?} else {
+    //@Inject(method = "extractRenderState", at = @At("RETURN"))
+    //private void intelibuild$onExtractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    //    if (idPanel != null && IdPanelWidget.isPanelVisible()) {
+    //        idPanel.render(context, mouseX, mouseY, delta);
+    //    }
+    //}
+    //?}
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void intelibuild$onMouseClicked(MouseButtonEvent click, boolean hasShiftDown, CallbackInfoReturnable<Boolean> cir) {

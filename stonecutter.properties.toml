@@ -5,8 +5,8 @@ mod.name = "Intelibuild"
 mod.group = "org.jozeeh"
 mod.version = "1.2"
 
-deps.fabric_loader = "0.19.5"
-loomx.loom_version = "1.18.2"
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.20.2"
 
 ["26.1"]
 # `~26.1` covers 26.1 as well as its patch releases (26.1.1, 26.1.2)
@@ -26,3 +26,9 @@ mod.mc_compat = "~26.3"
 mod.mc_releases = ["26.3"]
 
 deps.fabric_api = "0.165.2+26.3"
+
+["26.4"]
+mod.mc_compat = "~26.4"
+mod.mc_releases = ["26.4", "26.4.1"]
+
+deps.fabric_api = "0.170.0+26.4.1"

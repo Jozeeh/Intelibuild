@@ -60,9 +60,25 @@ public class IdPanelWidget extends AbstractWidget {
      * Draws the panel. The widget is not registered with any screen, so the render state
      * extraction is triggered manually from the chat screen mixin instead.
      */
-    public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        extractWidgetRenderState(context, mouseX, mouseY, delta);
+    //? if 26.4 {
+    public void render(GuiGraphicsExtractor context) {
+        extractWidgetRenderState(context);
     }
+
+    @Override
+    protected void extractWidgetRenderState(GuiGraphicsExtractor context) {
+        renderPanel(context, context.mouseX(), context.mouseY());
+    }
+    //?} else {
+    //public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    //    extractWidgetRenderState(context, mouseX, mouseY, delta);
+    //}
+    //
+    //@Override
+    //protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    //    renderPanel(context, mouseX, mouseY);
+    //}
+    //?}
 
     private void reposition() {
         Window window = McClient.getWindow();
@@ -78,8 +94,7 @@ public class IdPanelWidget extends AbstractWidget {
         return id.startsWith("minecraft:") ? id.substring("minecraft:".length()) : id;
     }
 
-    @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    private void renderPanel(GuiGraphicsExtractor context, int mouseX, int mouseY) {
         if (!panelVisible) {
             return;
         }
